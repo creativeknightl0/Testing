@@ -18,3 +18,19 @@ test('the fetch fails with an error', async() => {
         expect(err).toMatch('err');
     }
 })
+
+const monaLisa = () => {
+    return new Promise((resolve, reject) => {
+        try {
+            resolve('Spiderman is accepted by Gwen Stacy');
+        }
+        catch(err) {
+            reject('Spiderman is rejected by Gwen Stacy', err);
+        }
+    })
+}
+
+test('Mona Lisa Song', async() => {
+    const data = await monaLisa();
+    expect(data).toBe('Spiderman is accepted by Gwen Stacy');
+})
