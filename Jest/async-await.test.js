@@ -43,9 +43,23 @@ test('Mona Lisa Song', async() => {
 
 // combining async and await with .resolves and .rejects
 test('the salad I ate today was chicken teriyaki (with southwest chiptotle, mint mayo and red chilli) using .resolves', async() => {
-    expect(fetchData()).resolves.toBe('chicken teriyaki salad');
+    await expect(fetchData()).resolves.toBe('chicken teriyaki salad');
 })
 
 test('the fetch data fails with an error', async() => {
-    expect(fetchData2()).rejects.toMatch('chicken teriyaki salad is not available');
+    await expect(fetchData2()).rejects.toMatch('chicken teriyaki salad is not available');
+})
+
+test('Mona Lisa song with resolves', async() => {
+    await expect(monaLisa()).resolves.toBe('Spiderman is accepted by Gwen Stacy');
+})
+
+// test('Mona Lisa song with rejects', async() => {
+//     await expect(monaLisa()).rejects.toMatch('Spiderman is rejected by Gwen Stacy');
+// }) // shows promise resolved instead of rejected, resolved to value: 'Spiderman is accepted by Gwen Stacy'
+
+// .catch
+test('the fetch fails with an error', async() => {
+    expect.assertions(1);
+    return await fetchData2().catch(error => expect(error).toMatch('chicken teriyaki salad is not available'));
 })
