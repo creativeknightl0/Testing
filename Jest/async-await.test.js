@@ -63,3 +63,39 @@ test('the fetch fails with an error', async() => {
     expect.assertions(1);
     return await fetchData2().catch(error => expect(error).toMatch('chicken teriyaki salad is not available'));
 })
+
+// test('request of spiderman is rejected', async() => {
+//     expect.assertions(1);
+//     return await monaLisa().catch(err => expect(err).toMatch('Spiderman is rejected by Gwen Stacy'));
+// }) // Failed with error: Expected one assertion to be called but received zero assertion calls (we know because we don't have anything to expect positive result of try)
+
+// Callbacks
+// it's incorrect as we can see the fetchData returns resolve data of chicken teriyaki salad and this below test passes the peanut butter data in the test what a joke... , actually its because the jest test ends at the end of execution and it happens the moment fetchData function gets finished executing which doesn't allow it to go to the callback function which defines the test part makes it an illusion for jest that test passed
+// test('the data is chicken teriyaki salad with callback function', () => {
+//     function callback(err, data) {
+//         if(err) {
+//             throw err;
+//         }
+//         expect(data).toBe('peanut butter');
+//     }
+//     fetchData(callback);
+// })
+
+// to fix the above problem we use done and with it jest waits until done is called and if it didn't get called then returns timeout error
+test('the data is chicken teriyaki salad with callback function and done', async(done) => {
+    function callback(err, data) {
+        if(err) {
+            done(err);
+            return;
+        }
+        try {
+            expect(data).toBe('chicken teriyaki salad');
+            done();
+        }
+        catch(err) {
+            done(err);
+        }
+    }
+
+    await fetchData(callback);
+})
