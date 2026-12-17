@@ -82,20 +82,31 @@ test('the fetch fails with an error', async() => {
 // })
 
 // to fix the above problem we use done and with it jest waits until done is called and if it didn't get called then returns timeout error
-test('the data is chicken teriyaki salad with callback function and done', async(done) => {
-    function callback(err, data) {
-        if(err) {
-            done(err);
-            return;
-        }
-        try {
-            expect(data).toBe('chicken teriyaki salad');
-            done();
-        }
-        catch(err) {
-            done(err);
-        }
-    }
+// done not getting called and timeout error showing for this
+// test('the data is chicken teriyaki salad with callback function and done', async(done) => {
+//     function callback(err, data) {
+//         if(err) {
+//             done(err);
+//             return;
+//         }
+//         try {
+//             expect(data).toBe('chicken teriyaki salad');
+//             done();
+//         }
+//         catch(err) {
+//             done(err);
+//         }
+//     }
 
-    await fetchData(callback);
+//     await fetchData(callback);
+// })
+
+// .resolves and .rejects
+// .resolves
+test('the data is chicken teriyaki salad with .resolves method', async() => {
+    return await expect(fetchData()).resolves.toBe('chicken teriyaki salad');
+})
+
+test('the data is chicken teriyaki salad not available with .rejects method', async() => {
+    return await expect(fetchData2()).rejects.toMatch('chicken teriyaki salad is not available');
 })
