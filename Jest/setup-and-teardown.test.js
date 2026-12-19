@@ -32,16 +32,32 @@ const isCity = (cityName) => {
     }
 }
 
-beforeEach(async() => {
+// 1. beforeEach and afterEach
+// beforeEach - does its defined work before running each test
+// beforeEach(async() => {
+//     dataReturned = await initializeCityDatabase();
+//     console.log(dataReturned);
+// })
+
+// // afterEach - does its defined work after running each test
+// afterEach(async() => {
+//     const clearedLog = await clearCityDatabase();
+//     console.log(clearedLog);
+// })
+
+// 2. beforeAll and afterAll
+// beforeAll - does its defined work once before running any test at all
+beforeAll(async() => {
     dataReturned = await initializeCityDatabase();
     console.log(dataReturned);
 })
 
-
-afterEach(async() => {
-    const clearedLog = await clearCityDatabase();
-    console.log(clearedLog);
+// afterAll - does its defined work once after running any test at all
+afterAll(async() => {
+    dataReturned = await clearCityDatabase();
+    console.log(dataReturned);
 })
+
 
 test('city database has Vienna', () => {
     expect(isCity('Vienna')).toBeTruthy();
