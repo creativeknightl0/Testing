@@ -52,7 +52,7 @@ beforeAll(async() => {
     console.log(dataReturned);
 })
 
-// afterAll - does its defined work once after running any test at all
+// afterAll - does its defined work once after running all the tests
 afterAll(async() => {
     dataReturned = await clearCityDatabase();
     console.log(dataReturned);
