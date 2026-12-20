@@ -21,10 +21,30 @@ const clearCityDatabase = () => {
     })
 }
 
+const initializeChristmasMainSpotDatabase = () => {
+    return new Promise((resolve, reject) => {
+        try {
+            resolve({city: 'Vienna', christmasSpot: 'Wiener Christkindlmarkt'});
+        }
+        catch(err) {
+            reject('Error occurred: ' + err);
+        }
+    })
+}
+
 let dataReturned;
 
 const isCity = (cityName) => {
     if(dataReturned.city === cityName) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
+
+const isValidCityChristmasSpotPair = (cityName, christmasSpotName) => {
+    if(dataReturned.city === cityName && dataReturned.christmasSpot === christmasSpotName) {
         return true;
     }
     else {
@@ -47,17 +67,31 @@ const isCity = (cityName) => {
 
 // 2. beforeAll and afterAll
 // beforeAll - does its defined work once before running any test at all
-beforeAll(async() => {
+// beforeAll(async() => {
+//     dataReturned = await initializeCityDatabase();
+//     console.log(dataReturned);
+// })
+
+// afterAll - does its defined work once after running any test at all
+// afterAll(async() => {
+//     dataReturned = await clearCityDatabase();
+//     console.log(dataReturned);
+// })
+
+// test('city database has Vienna', () => {
+//     expect(isCity('Vienna')).toBeTruthy();
+// })
+
+// test("city database doesn't have Adelaide", () => {
+//     expect(isCity('Adelaide')).toBeFalsy();
+// })
+
+// 3. Scoping - inside describe and outside describe setup functions
+// Applies to all tests
+beforeEach(async() => {
     dataReturned = await initializeCityDatabase();
     console.log(dataReturned);
 })
-
-// afterAll - does its defined work once after running any test at all
-afterAll(async() => {
-    dataReturned = await clearCityDatabase();
-    console.log(dataReturned);
-})
-
 
 test('city database has Vienna', () => {
     expect(isCity('Vienna')).toBeTruthy();
@@ -65,4 +99,20 @@ test('city database has Vienna', () => {
 
 test("city database doesn't have Adelaide", () => {
     expect(isCity('Adelaide')).toBeFalsy();
+})
+
+describe('matching cities to their main Christmas Spots', () => {
+    // Applies only to tests in this desctibe block
+    beforeEach(async() => {
+        dataReturned = await initializeChristmasMainSpotDatabase();
+        console.log(dataReturned);
+    })
+
+    test('Vienna has a very sweet Christmas spot', () => {
+        expect(isValidCityChristmasSpotPair('Vienna', 'Wiener Christkindlmarkt')).toBe(true);
+    });
+
+    test("Adelaide's Christmas spot is not present in database", () => {
+        expect(isValidCityChristmasSpotPair('Adelaide', 'Victoria Square')).toBe(false);
+    })
 })
