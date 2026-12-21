@@ -88,31 +88,54 @@ const isValidCityChristmasSpotPair = (cityName, christmasSpotName) => {
 
 // 3. Scoping - inside describe and outside describe setup functions
 // Applies to all tests
-beforeEach(async() => {
-    dataReturned = await initializeCityDatabase();
-    console.log(dataReturned);
-})
+// beforeEach(async() => {
+//     dataReturned = await initializeCityDatabase();
+//     console.log(dataReturned);
+// })
 
-test('city database has Vienna', () => {
-    expect(isCity('Vienna')).toBeTruthy();
-})
+// test('city database has Vienna', () => {
+//     expect(isCity('Vienna')).toBeTruthy();
+// })
 
-test("city database doesn't have Adelaide", () => {
-    expect(isCity('Adelaide')).toBeFalsy();
-})
+// test("city database doesn't have Adelaide", () => {
+//     expect(isCity('Adelaide')).toBeFalsy();
+// })
 
-describe('matching cities to their main Christmas Spots', () => {
-    // Applies only to tests in this desctibe block
-    beforeEach(async() => {
-        dataReturned = await initializeChristmasMainSpotDatabase();
-        console.log(dataReturned);
+// describe('matching cities to their main Christmas Spots', () => {
+//     // Applies only to tests in this desctibe block
+//     beforeEach(async() => {
+//         dataReturned = await initializeChristmasMainSpotDatabase();
+//         console.log(dataReturned);
+//     })
+
+//     test('Vienna has a very sweet Christmas spot', () => {
+//         expect(isValidCityChristmasSpotPair('Vienna', 'Wiener Christkindlmarkt')).toBe(true);
+//     });
+
+//     test("Adelaide's Christmas spot is not present in database", () => {
+//         expect(isValidCityChristmasSpotPair('Adelaide', 'Victoria Square')).toBe(false);
+//     })
+// })
+
+// 4. Order of Execution
+describe('describe outer', () => {
+    console.log('describe outer-a');
+
+    describe('describe inner 1', () => {
+        console.log('describe inner 1');
+
+        test('test 1', () => console.log('test 1'));
     })
 
-    test('Vienna has a very sweet Christmas spot', () => {
-        expect(isValidCityChristmasSpotPair('Vienna', 'Wiener Christkindlmarkt')).toBe(true);
+    console.log('describe outer-b');
+
+    test('test 2', () => console.log('test 2'));
+
+    describe('describe inner 2', () => {
+        console.log('describe inner 2');
+
+        test('test 3', () => console.log('test 3'));
     });
 
-    test("Adelaide's Christmas spot is not present in database", () => {
-        expect(isValidCityChristmasSpotPair('Adelaide', 'Victoria Square')).toBe(false);
-    })
+    console.log('describe outer-c');
 })
