@@ -1,5 +1,5 @@
 function christmasCarols(carols, callback) {
-    for(const carol in carols) {
+    for(const carol of carols) {
         callback(carol.carolName, carol.singerName);
     }
 }
