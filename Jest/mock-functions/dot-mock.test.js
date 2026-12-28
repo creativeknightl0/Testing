@@ -17,6 +17,18 @@ test('.mock test', () => {
     console.log(myMock2.mock);
     console.log(myMock2.mock.contexts);
 
+    // mockFn.mock.contexts example
+    // const mockFn = jest.fn();
+    // const boundMockFn = mockFn.bind({});
+    // boundMockFn('a', 'b');
+    // mockFn.call({}, 'a', 'b');
+    // mockFn.apply({}, ['a', 'b']);
+
+    // console.log('mockFn: ', mockFn.mock)
+
+    const contextMaker = someMockFunc.bind({});
+    contextMaker();
+
     dotMock('first arg', 'second arg', someMockFunc);
 
     console.log(someMockFunc.mock);
