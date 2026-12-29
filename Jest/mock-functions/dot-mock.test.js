@@ -1,7 +1,7 @@
 const dotMock = require('./dot-mock');
 
 const someMockFunc = jest.fn((firstArg, secondArg) => {
-    return 'return value';
+    return 'return value' + firstArg + secondArg;
 })
 
 test('.mock test', () => {
@@ -26,8 +26,9 @@ test('.mock test', () => {
 
     // console.log('mockFn: ', mockFn.mock)
 
-    const contextMaker = someMockFunc.bind({});
-    contextMaker();
+    const element = ['first arg', 'second arg'];
+
+    someMockFunc.apply(element, ['a']);
 
     dotMock('first arg', 'second arg', someMockFunc);
 
