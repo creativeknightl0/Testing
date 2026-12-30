@@ -1,7 +1,7 @@
 const dotMock = require('./dot-mock');
 
 const someMockFunc = jest.fn((firstArg, secondArg) => {
-    return 'return value' + firstArg + secondArg;
+    return 'return value';
 })
 
 test('.mock test', () => {
@@ -26,11 +26,9 @@ test('.mock test', () => {
 
     // console.log('mockFn: ', mockFn.mock)
 
-    const element = ['first arg', 'second arg'];
+    const element = {one: 'first arg', second: 'second arg'};
 
-    someMockFunc.apply(element, ['a']);
-
-    dotMock('first arg', 'second arg', someMockFunc);
+    dotMock(element, someMockFunc);
 
     console.log(someMockFunc.mock);
     
@@ -48,4 +46,7 @@ test('.mock test', () => {
 
     // the function was called with a certain `this` context: the `element` object
     expect(someMockFunc.mock.contexts[0]).toBe(element);
+
+    // this function was instantiated exactly twice
+    expect(someMockFunc.mock.instances.length).toBe(2);
 })
