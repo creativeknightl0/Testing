@@ -1,6 +1,5 @@
-function dotMock(firstArg, secondArg, callback) {
-    console.log(firstArg);
-    callback(firstArg, secondArg);
+function dotMock(element, callback) {
+    callback.apply(element, ['first arg', 'second arg']);
 }
 
 module.exports = dotMock;
