@@ -26,7 +26,8 @@ test('.mock test', () => {
 
     // console.log('mockFn: ', mockFn.mock)
 
-    const element = {one: 'first arg', second: 'second arg'};
+    const element = {name: 'test'};
+    const element2 = {drinkingCapacity: 5};
 
     dotMock(element, someMockFunc);
 
@@ -49,4 +50,10 @@ test('.mock test', () => {
 
     // this function was instantiated exactly twice
     expect(someMockFunc.mock.instances.length).toBe(2);
+
+    // the object returned by the first instantiation of this function had a `name` rroperty whose value was set to 'test'
+    expect(someMockFunc.mock.instances[0].name).toBe('test');
+
+    // the first argument of the last call to the function was 'test'
+    expect(someMockFunc.mock.lastCall[0]).toBe('test');
 })
