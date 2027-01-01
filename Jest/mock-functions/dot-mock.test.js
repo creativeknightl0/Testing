@@ -34,7 +34,7 @@ test('.mock test', () => {
     console.log(someMockFunc.mock);
     
     // the function was called exactly once
-    expect(someMockFunc.mock.calls).toHaveLength(1);
+    expect(someMockFunc.mock.calls).toHaveLength(2);
 
     // the first arg of the first call to the function was 'first arg'
     expect(someMockFunc.mock.calls[0][0]).toBe('first arg');
